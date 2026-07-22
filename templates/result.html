@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Analysis Result</h1>
+
+    <p><strong>Review:</strong></p>
+    <p>{{ review }}</p>
+
+    <br>
+
+    {% if sentiment == "POSITIVE" %}
+        <h2 style="color:green;">😊 {{ sentiment }}</h2>
+    {% else %}
+        <h2 style="color:red;">😞 {{ sentiment }}</h2>
+    {% endif %}
+
+    <h3>Confidence Score: {{ score }}%</h3>
+    <img src="{{ url_for('static', filename='chart.png') }}" width="400">
+
+    <br>
+
+    <a href="/">
+        <button>Analyze Another Review</button>
+    </a>
+
+</div>
+
+</body>
+</html>
